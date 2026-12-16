@@ -996,55 +996,87 @@ nav ul li a:hover {
 /* INDIAN POTTERY VIDEO SECTION */
 
 .pottery-video-section {
-    padding: 80px 8%;
-    text-align: center;
-    background-color: #F8F2E8;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 65px;
+
+    padding: 90px 8%;
+    background-color: #F1E5D6;
 }
 
-.pottery-video-section h2 {
+/* TEXT CONTENT */
+
+.video-content .eyebrow {
+    color: #A45D40;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.video-content h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 42px;
+    font-size: 46px;
+    line-height: 1.2;
     color: #352820;
-    margin: 15px 0;
+    margin-bottom: 22px;
 }
 
-.video-description {
-    max-width: 650px;
-    margin: 0 auto 35px;
+.video-content p {
     color: #75665B;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
 }
+
+.video-tagline {
+    display: inline-block;
+    margin-top: 15px;
+    color: #A45D40;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* VIDEO CARD */
 
 .video-container {
-    max-width: 900px;
-    margin: auto;
-    overflow: hidden;
-    border-radius: 12px;
-    background-color: #352820;
+    background-color: #F8F2E8;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(53, 40, 32, 0.12);
 }
 
 .video-container video {
-    width: 100%;
     display: block;
-    max-height: 500px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
+    border-radius: 9px;
 }
 
 .video-caption {
-    margin-top: 20px;
-    color: #9B654B;
+    text-align: center;
+    color: #75665B;
     font-family: 'Playfair Display', serif;
     font-style: italic;
+    font-size: 14px;
+    padding: 14px 5px 5px;
 }
 
-@media (max-width: 600px) {
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
 
     .pottery-video-section {
-        padding: 50px 6%;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 6%;
     }
 
-    .pottery-video-section h2 {
-        font-size: 32px;
+    .video-content h2 {
+        font-size: 36px;
     }
 
 }
