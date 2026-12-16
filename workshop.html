@@ -1,25 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
- <head>
+
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content=""width=device-width,initial-scale=1.0">
-    <title>CLAYFUL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workshops | CLAYFUL</title>
+
+    <link rel="icon" href="images/clayful-logo.png" type="image/png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="css/style.css">
-        <script src="js/script.js" defer></script>
-    </head>
-    <body>
-        <header>
 
-        </header>
-        <main>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
 
-        </main>
-        <footer>
+<body>
 
-        </footer>
-    </body>
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            <img src="images/clayful-logo.png" alt="CLAYFUL logo">
+            <span>clayful.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="workshop.html" class="active">Workshop</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- WORKSHOP HERO -->
+        <section class="page-hero section-wrap">
+
+            <p class="eyebrow">CREATE SOMETHING WITH YOUR HANDS</p>
+
+            <h1>
+                A little clay.<br>
+                A lot of creativity.
+            </h1>
+
+            <p>
+                Slow down, explore your creative side and experience
+                the joy of making something from scratch.
+                No previous experience required.
+            </p>
+
+        </section>
+
+
+        <!-- WORKSHOP INTRODUCTION -->
+        <section class="workshop-intro section-wrap">
+
+            <div class="workshop-intro-image">
+
+                <img
+                    src="images/workshop.jpeg"
+                    alt="Hands creating pottery">
+
+            </div>
+
+            <div class="workshop-intro-text">
+
+                <p class="eyebrow">THE CLAYFUL EXPERIENCE</p>
+
+                <h2>Get your hands a little messy.</h2>
+
+                <p>
+                    Our workshops are designed for anyone who wants
+                    to discover pottery. Learn basic techniques,
+                    experiment with shapes and create something
+                    that is uniquely yours.
+                </p>
+
+                <p>
+                    We provide the clay, tools and guidance.
+                    You bring your imagination.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WORKSHOP CARDS -->
+        <section class="section-wrap">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">FIND YOUR CREATIVE SPACE</p>
+                    <h2>Explore our workshops.</h2>
+                </div>
+
+            </div>
+
+
+            <div class="workshop-list">
+
+                <!-- WORKSHOP 1 -->
+                <article class="workshop-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=900&q=85"
+                        alt="Handmade pottery pieces">
+
+                    <div class="workshop-card-content">
+
+                        <p class="eyebrow">BEGINNER FRIENDLY</p>
+
+                        <h3>Pottery for Beginners</h3>
+
+                        <p>
+                            Discover the basics of pottery and learn
+                            how to shape your first ceramic creation.
+                        </p>
+
+                        <div class="workshop-details">
+                            <p><strong>Duration:</strong> 2 hours</p>
+                            <p><strong>Location:</strong> CLAYFUL Studio</p>
+                            <p><strong>Price:</strong> ₹799 / person</p>
+                        </div>
+
+                        <button
+                            class="btn btn-primary book-workshop"
+                            type="button"
+                            data-workshop="Pottery for Beginners">
+                            Select a slot
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- WORKSHOP 2 -->
+                <article class="workshop-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85"
+                        alt="Beautiful handmade ceramic objects">
+
+                    <div class="workshop-card-content">
+
+                        <p class="eyebrow">EXPLORE YOUR CREATIVITY</p>
+
+                        <h3>Hand-Building Workshop</h3>
+
+                        <p>
+                            Learn hand-building techniques and create
+                            beautiful pottery using simple tools
+                            and your imagination.
+                        </p>
+
+                        <div class="workshop-details">
+                            <p><strong>Duration:</strong> 2 hours</p>
+                            <p><strong>Location:</strong> CLAYFUL Studio</p>
+                            <p><strong>Price:</strong> ₹999 / person</p>
+                        </div>
+
+                        <button
+                            class="btn btn-primary book-workshop"
+                            type="button"
+                            data-workshop="Hand-Building Workshop">
+                            Select a slot
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOKING SECTION -->
+        <section class="booking-section section-wrap" id="booking">
+
+            <div class="booking-heading">
+
+                <p class="eyebrow">YOUR CREATIVE DATE</p>
+
+                <h2>Book your workshop.</h2>
+
+                <p>
+                    Choose your preferred workshop, date and time slot.
+                </p>
+
+            </div>
+
+
+            <form id="bookingForm" class="booking-form">
+
+                <label for="workshopName">Select workshop</label>
+
+                <select id="workshopName" required>
+
+                    <option value="">Choose a workshop</option>
+
+                    <option value="Pottery for Beginners">
+                        Pottery for Beginners
+                    </option>
+
+                    <option value="Hand-Building Workshop">
+                        Hand-Building Workshop
+                    </option>
+
+                </select>
+
+
+                <label for="bookingDate">Choose date</label>
+
+                <input
+                    type="date"
+                    id="bookingDate"
+                    required>
+
+
+                <label for="bookingTime">Choose time slot</label>
+
+                <select id="bookingTime" required>
+
+                    <option value="">Select a time</option>
+
+                    <option value="10:00 AM - 12:00 PM">
+                        10:00 AM - 12:00 PM
+                    </option>
+
+                    <option value="2:00 PM - 4:00 PM">
+                        2:00 PM - 4:00 PM
+                    </option>
+
+                </select>
+
+
+                <label for="participantName">Your name</label>
+
+                <input
+                    type="text"
+                    id="participantName"
+                    placeholder="Enter your name"
+                    required>
+
+
+                <label for="participantEmail">Email address</label>
+
+                <input
+                    type="email"
+                    id="participantEmail"
+                    placeholder="Enter your email"
+                    required>
+
+
+                <button class="btn btn-primary" type="submit">
+                    Confirm booking
+                </button>
+
+                <p id="bookingMessage" class="form-success"
+                    role="status"></p>
+
+            </form>
+
+            <p class="small-note">
+                Note: This is a demonstration booking system.
+                No real reservation or payment will be made.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="brand">
+                <img src="images/clayful-logo.png" alt="">
+                <span>clayful.</span>
+            </a>
+
+            <p>Art you can hold.</p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="mailto:hello@clayful.com">Contact</a>
+
+        </div>
+
+        <p class="copyright">
+            © <span class="current-year"></span> CLAYFUL.
+            Made with care.
+        </p>
+
+        <a href="#top" class="back-top">Back to top ↑</a>
+
+    </footer>
+
+</body>
 </html>
