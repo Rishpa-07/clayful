@@ -239,3 +239,55 @@ nav ul li a:hover {
     font-weight: 600;
     line-height: 1.15;
 }
+/* Main header */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background-color: #F7F3ED;
+}
+
+/* Brand logo and name */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.brand span {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #8B5E45;
+    letter-spacing: -2px;
+}
+
+/* Navigation */
+.site-header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header nav a {
+    text-decoration: none;
+    color: #292D29;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.site-header nav a:hover {
+    color: #A4775C;
+}
