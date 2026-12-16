@@ -1,25 +1,176 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content=""width=device-width,initial-scale=1.0">
-        <title>CLAYFUL</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="css/style.css">
-        <script src="js/script.js" defer></script>
-    </head>
-    <body>
-        <header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        </header>
-        <main>
+    <title>Shop | CLAYFUL</title>
 
-        </main>
-        <footer>
-            
-        </footer>
-    </body>
+    <link rel="icon" href="images/clayful-logo.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            <img src="images/clayful-logo.png" alt="CLAYFUL logo">
+            <span>clayful.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="workshop.html">Workshop</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <div class="cart-display">
+            Cart (<span id="cartCount">0</span>)
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- SHOP HERO -->
+        <section class="shop-hero">
+
+            <p class="eyebrow">MADE WITH CLAY, MADE WITH LOVE</p>
+
+            <h1>Little pieces of art.</h1>
+
+            <p>
+                Discover handmade ceramics that bring warmth,
+                beauty and creativity into your everyday life.
+            </p>
+
+        </section>
+
+        <!-- SEARCH AND FILTERS -->
+        <section class="shop-section">
+
+            <div class="shop-heading">
+                <p class="eyebrow">THE CLAYFUL COLLECTION</p>
+                <h2>Find something you love.</h2>
+            </div>
+
+            <div class="shop-controls">
+
+                <input
+                    type="search"
+                    id="productSearch"
+                    placeholder="Search for mugs, vases, bowls..."
+                    aria-label="Search products">
+
+                <div class="filter-group">
+
+                    <div class="filter-item">
+                        <label for="minPrice">Minimum price (₹)</label>
+                        <input
+                            type="number"
+                            id="minPrice"
+                            placeholder="0"
+                            min="0">
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="maxPrice">Maximum price (₹)</label>
+                        <input
+                            type="number"
+                            id="maxPrice"
+                            placeholder="2000"
+                            min="0">
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="colorFilter">Choose colour</label>
+
+                        <select id="colorFilter">
+                            <option value="all">All colours</option>
+                            <option value="brown">Brown</option>
+                            <option value="cream">Cream</option>
+                            <option value="white">White</option>
+                            <option value="green">Green</option>
+                            <option value="terracotta">Terracotta</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="resetFilters">
+                        Clear filters
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT COUNT -->
+            <p id="productCount" class="product-count"></p>
+
+            <!-- PRODUCTS -->
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be displayed using JavaScript -->
+            </div>
+
+            <!-- NO PRODUCTS MESSAGE -->
+            <div id="noProducts" class="no-products" hidden>
+
+                <h3>No products available.</h3>
+
+                <p>
+                    We couldn't find anything matching your search.
+                    Try changing your search or filters.
+                </p>
+
+            </div>
+
+            <!-- CART MESSAGE -->
+            <p id="cartMessage" class="cart-message" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="brand">
+                <img src="images/clayful-logo.png" alt="">
+                <span>clayful.</span>
+            </a>
+
+            <p>Art you can hold.</p>
+
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="workshop.html">Workshop</a>
+            <a href="about.html">About</a>
+            <a href="mailto:hello@clayful.com">Contact</a>
+        </div>
+
+        <p class="copyright">
+            © <span class="current-year"></span> CLAYFUL.
+            Made with care.
+        </p>
+
+        <a href="#top" class="back-top">Back to top ↑</a>
+
+    </footer>
+
+</body>
 </html>

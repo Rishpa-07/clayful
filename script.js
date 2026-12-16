@@ -25,3 +25,266 @@ slotButtons.forEach(function(button) {
     });
 
 });
+
+/* =========================
+   CLAYFUL SHOP FUNCTIONALITY
+========================= */
+
+// PRODUCT DETAILS
+
+const products = [
+
+    {
+        id: 1,
+        name: "Rustic Ceramic Mug",
+        description: "A handmade mug for your everyday coffee.",
+        price: 450,
+        color: "brown",
+        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 2,
+        name: "Minimal Ceramic Vase",
+        description: "A simple vase to bring beauty to your space.",
+        price: 650,
+        color: "cream",
+        image: "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 3,
+        name: "Handmade Clay Bowl",
+        description: "A beautiful bowl made with natural clay.",
+        price: 550,
+        color: "terracotta",
+        image: "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 4,
+        name: "Sage Green Planter",
+        description: "A lovely home for your favourite little plants.",
+        price: 750,
+        color: "green",
+        image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 5,
+        name: "Classic White Plate",
+        description: "A minimal ceramic plate for your dining table.",
+        price: 600,
+        color: "white",
+        image: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 6,
+        name: "Decorative Pottery",
+        description: "A unique decorative piece for your home.",
+        price: 850,
+        color: "brown",
+        image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=80"
+    }
+
+];
+
+// GET HTML ELEMENTS
+
+const productGrid = document.getElementById("productGrid");
+const productSearch = document.getElementById("productSearch");
+const minPrice = document.getElementById("minPrice");
+const maxPrice = document.getElementById("maxPrice");
+const colorFilter = document.getElementById("colorFilter");
+const resetFilters = document.getElementById("resetFilters");
+const noProducts = document.getElementById("noProducts");
+const productCount = document.getElementById("productCount");
+const cartCount = document.getElementById("cartCount");
+const cartMessage = document.getElementById("cartMessage");
+
+// CART
+
+let cart = [];
+
+// DISPLAY PRODUCTS
+
+function displayProducts(productList) {
+
+    productGrid.innerHTML = "";
+
+    productCount.textContent =
+        productList.length + " products found";
+
+    if (productList.length === 0) {
+
+        noProducts.hidden = false;
+        return;
+
+    }
+
+    noProducts.hidden = true;
+
+    productList.forEach(function(product) {
+
+        const productCard = document.createElement("article");
+
+        productCard.className = "product-card";
+
+        productCard.innerHTML = `
+
+            <img src="${product.image}"
+                 alt="${product.name}"
+                 loading="lazy">
+
+            <div class="product-info">
+
+                <h3>${product.name}</h3>
+
+                <p>${product.description}</p>
+
+                <p>Colour: ${product.color}</p>
+
+                <p class="product-price">
+                    ₹${product.price}
+                </p>
+
+                <div class="product-actions">
+
+                    <button class="add-cart"
+                            type="button"
+                            data-id="${product.id}">
+                        Add to Cart
+                    </button>
+
+                    <button class="buy-now"
+                            type="button"
+                            data-id="${product.id}">
+                        Buy Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        productGrid.appendChild(productCard);
+
+    });
+
+}
+
+// SEARCH AND FILTER PRODUCTS
+
+function filterProducts() {
+
+    const searchText =
+        productSearch.value.toLowerCase().trim();
+
+    const minimum =
+        minPrice.value === "" ? 0 : Number(minPrice.value);
+
+    const maximum =
+        maxPrice.value === "" ? Infinity : Number(maxPrice.value);
+
+    const selectedColor = colorFilter.value;
+
+    const filteredProducts = products.filter(function(product) {
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(searchText) ||
+            product.description.toLowerCase().includes(searchText) ||
+            product.color.toLowerCase().includes(searchText);
+
+        const matchesPrice =
+            product.price >= minimum &&
+            product.price <= maximum;
+
+        const matchesColor =
+            selectedColor === "all" ||
+            product.color === selectedColor;
+
+        return matchesSearch && matchesPrice && matchesColor;
+
+    });
+
+    displayProducts(filteredProducts);
+
+}
+
+// SEARCH EVENT
+
+productSearch.addEventListener("input", filterProducts);
+
+// PRICE FILTER EVENTS
+
+minPrice.addEventListener("input", filterProducts);
+
+maxPrice.addEventListener("input", filterProducts);
+
+// COLOUR FILTER EVENT
+
+colorFilter.addEventListener("change", filterProducts);
+
+// CLEAR FILTERS
+
+resetFilters.addEventListener("click", function() {
+
+    productSearch.value = "";
+    minPrice.value = "";
+    maxPrice.value = "";
+    colorFilter.value = "all";
+
+    filterProducts();
+
+});
+
+// ADD TO CART AND BUY NOW
+
+productGrid.addEventListener("click", function(event) {
+
+    const button = event.target;
+
+    if (button.classList.contains("add-cart")) {
+
+        const productId = Number(button.dataset.id);
+
+        const selectedProduct =
+            products.find(function(product) {
+                return product.id === productId;
+            });
+
+        cart.push(selectedProduct);
+
+        cartCount.textContent = cart.length;
+
+        cartMessage.textContent =
+            selectedProduct.name + " added to your cart!";
+
+    }
+
+    if (button.classList.contains("buy-now")) {
+
+        const productId = Number(button.dataset.id);
+
+        const selectedProduct =
+            products.find(function(product) {
+                return product.id === productId;
+            });
+
+        alert(
+            "You selected " + selectedProduct.name +
+            " for ₹" + selectedProduct.price +
+            ". This is a demonstration checkout. No payment will be made."
+        );
+
+    }
+
+});
+
+// SHOW ALL PRODUCTS WHEN PAGE LOADS
+
+if (productGrid) {
+    displayProducts(products);
+}
