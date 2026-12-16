@@ -291,6 +291,23 @@ nav ul li a:hover {
 .site-header nav a:hover {
     color: #A4775C;
 }
+
+/* GENERAL WORKSHOP LAYOUT */
+
+.section-wrap {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #9B654B;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
 /* WORKSHOP PAGE */
 
 .workshop-hero {
