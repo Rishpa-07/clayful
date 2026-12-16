@@ -708,3 +708,258 @@ nav ul li a:hover {
         height: 280px;
     }
 }
+
+/* ABOUT PAGE */
+
+.about-hero {
+    padding: 80px 8%;
+    background-color: #F7F3ED;
+    text-align: center;
+}
+
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    line-height: 1.2;
+    color: #292D29;
+    margin: 20px 0;
+}
+
+.about-hero p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.about-hero img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 40px;
+}
+
+/* OUR STORY */
+
+.about-story {
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.story-image {
+    flex: 1;
+}
+
+.story-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.story-content {
+    flex: 1;
+}
+
+.story-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.story-content p {
+    color: #666;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+/* DIFFERENCE SECTION */
+
+.about-difference {
+    padding: 80px 8%;
+    background-color: #E6D8C8;
+}
+
+.difference-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.difference-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1.2;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.difference-heading p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.difference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.difference-card {
+    background-color: #F7F3ED;
+    padding: 35px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.difference-card:hover {
+    transform: translateY(-5px);
+}
+
+.difference-card span {
+    color: #9B654B;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.difference-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.difference-card p {
+    color: #666;
+    line-height: 1.8;
+}
+
+/* QUOTE SECTION */
+
+.about-quote {
+    padding: 90px 10%;
+    text-align: center;
+    background-color: #788477;
+    color: #F7F3ED;
+}
+
+.about-quote h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.5;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.about-quote p {
+    line-height: 1.8;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    padding: 80px 8%;
+    background-color: #F7F3ED;
+}
+
+.contact-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.contact-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.contact-heading p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.contact-card {
+    background-color: #E6D8C8;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+.contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #292D29;
+}
+
+.contact-card p {
+    color: #666;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.contact-card a {
+    color: #75452F;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
+/* ABOUT PAGE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .about-hero {
+        padding: 50px 6%;
+    }
+
+    .about-hero h1 {
+        font-size: 40px;
+    }
+
+    .about-hero img {
+        height: 280px;
+    }
+
+    .about-story {
+        flex-direction: column;
+        padding: 50px 6%;
+        gap: 30px;
+    }
+
+    .story-image img {
+        height: 300px;
+    }
+
+    .story-content h2,
+    .difference-heading h2,
+    .contact-heading h2 {
+        font-size: 32px;
+    }
+
+    .about-difference,
+    .contact-section {
+        padding: 50px 6%;
+    }
+
+    .difference-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-quote h2 {
+        font-size: 27px;
+    }
+
+}
