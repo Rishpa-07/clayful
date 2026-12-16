@@ -963,3 +963,33 @@ nav ul li a:hover {
     }
 
 }
+/* BACKGROUND MUSIC SECTION */
+
+.music-section {
+    padding: 70px 8%;
+    text-align: center;
+    background-color: #E6D8C8;
+}
+
+.music-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.music-section p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.music-section audio {
+    display: block;
+    margin: 25px auto;
+    width: 100%;
+    max-width: 400px;
+}
+
+.music-section button {
+    margin-top: 10px;
+}
