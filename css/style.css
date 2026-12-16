@@ -993,3 +993,58 @@ nav ul li a:hover {
 .music-section button {
     margin-top: 10px;
 }
+/* INDIAN POTTERY VIDEO SECTION */
+
+.pottery-video-section {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #F8F2E8;
+}
+
+.pottery-video-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #352820;
+    margin: 15px 0;
+}
+
+.video-description {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: #75665B;
+    line-height: 1.8;
+}
+
+.video-container {
+    max-width: 900px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #352820;
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+.video-caption {
+    margin-top: 20px;
+    color: #9B654B;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+
+    .pottery-video-section {
+        padding: 50px 6%;
+    }
+
+    .pottery-video-section h2 {
+        font-size: 32px;
+    }
+
+}
