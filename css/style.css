@@ -1080,3 +1080,71 @@ nav ul li a:hover {
     }
 
 }
+/* INDIAN POTTERY YOUTUBE SECTION */
+
+.indian-pottery-section {
+    padding: 85px 8%;
+    background-color: #F8F2E8;
+    text-align: center;
+}
+
+.indian-pottery-heading {
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.indian-pottery-heading .eyebrow {
+    color: #A45D40;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.indian-pottery-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #352820;
+    margin: 18px 0;
+}
+
+.indian-pottery-heading p {
+    color: #75665B;
+    line-height: 1.8;
+}
+
+.youtube-video-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 12px;
+    background-color: #E6D8C8;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(53, 40, 32, 0.12);
+}
+
+.youtube-video-container iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
+    border: none;
+    border-radius: 9px;
+}
+
+.youtube-caption {
+    margin-top: 22px;
+    color: #A45D40;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+
+    .indian-pottery-section {
+        padding: 55px 6%;
+    }
+
+    .indian-pottery-heading h2 {
+        font-size: 31px;
+    }
+
+}
