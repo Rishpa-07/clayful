@@ -1148,3 +1148,58 @@ nav ul li a:hover {
     }
 
 }
+
+/* POTTERY VIDEO SECTION */
+
+.pottery-video-section {
+    padding: 80px 8%;
+    background-color: #F7F3ED;
+    text-align: center;
+}
+
+.video-heading {
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.video-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.video-heading p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.video-container {
+    max-width: 850px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+}
+
+.video-caption {
+    margin-top: 20px;
+    color: #9B654B;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .pottery-video-section {
+        padding: 50px 6%;
+    }
+
+    .video-heading h2 {
+        font-size: 29px;
+    }
+}
