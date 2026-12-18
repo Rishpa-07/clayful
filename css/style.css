@@ -1203,3 +1203,171 @@ nav ul li a:hover {
         font-size: 29px;
     }
 }
+
+/* INDIAN POTTERY SECTION */
+
+.indian-pottery-section {
+    padding: 80px 8%;
+    background-color: #E6D8C8;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.pottery-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.pottery-info p {
+    color: #665B52;
+    line-height: 1.9;
+}
+
+.pottery-iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.pottery-iframe iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@media (max-width: 700px) {
+    .indian-pottery-section {
+        grid-template-columns: 1fr;
+        padding: 50px 6%;
+        gap: 25px;
+    }
+
+    .pottery-info h2 {
+        font-size: 30px;
+    }
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    padding: 90px 8%;
+    background-color: #F7F3ED;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.contact-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #292D29;
+    margin: 15px 0;
+}
+
+.contact-content > p {
+    color: #665B52;
+    line-height: 1.9;
+    max-width: 480px;
+}
+
+.contact-details {
+    margin-top: 35px;
+}
+
+.contact-details div {
+    margin-bottom: 22px;
+}
+
+.contact-details h3 {
+    font-family: 'Playfair Display', serif;
+    color: #9B654B;
+    margin-bottom: 5px;
+}
+
+.contact-details a,
+.contact-details p {
+    color: #665B52;
+    text-decoration: none;
+}
+
+.contact-details a:hover {
+    color: #9B654B;
+    text-decoration: underline;
+}
+
+/* CONTACT FORM */
+
+.contact-form-container {
+    background-color: #E6D8C8;
+    padding: 35px;
+    border-radius: 12px;
+}
+
+.contact-form-container h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 25px;
+    color: #292D29;
+}
+
+.contact-form-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form-container label {
+    margin: 12px 0 7px;
+    color: #292D29;
+    font-weight: 600;
+}
+
+.contact-form-container input,
+.contact-form-container select,
+.contact-form-container textarea {
+    padding: 12px;
+    border: 1px solid #C7A58B;
+    border-radius: 5px;
+    background-color: #F7F3ED;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+.contact-form-container textarea {
+    resize: vertical;
+}
+
+.contact-form-container button {
+    margin-top: 22px;
+    align-self: flex-start;
+}
+
+#contactStatus {
+    margin-top: 15px;
+    color: #52664F;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .contact-section {
+        grid-template-columns: 1fr;
+        padding: 55px 6%;
+        gap: 35px;
+    }
+
+    .contact-content h2 {
+        font-size: 32px;
+    }
+
+    .contact-form-container {
+        padding: 25px;
+    }
+
+}

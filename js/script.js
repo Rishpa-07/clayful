@@ -40,7 +40,7 @@ const products = [
         description: "A handmade mug for your everyday coffee.",
         price: 450,
         color: "brown",
-        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80"
+        image: "images/mug.jpg"
     },
 
     {
@@ -287,4 +287,67 @@ productGrid.addEventListener("click", function(event) {
 
 if (productGrid) {
     displayProducts(products);
+}
+
+/* ==============================
+   CLAYFUL CONTACT FORM
+============================== */
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function(event) {
+
+        // Prevent page from refreshing
+        event.preventDefault();
+
+        // Get form values
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const subject = document.getElementById("contactSubject").value;
+        const message = document.getElementById("contactMessage").value.trim();
+
+        const contactStatus = document.getElementById("contactStatus");
+
+        // Validate name
+        if (name.length < 3) {
+            contactStatus.textContent =
+                "Please enter a name with at least 3 characters.";
+            return;
+        }
+
+        // Validate email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            contactStatus.textContent =
+                "Please enter a valid email address.";
+            return;
+        }
+
+        // Validate subject
+        if (subject === "") {
+            contactStatus.textContent =
+                "Please select a subject.";
+            return;
+        }
+
+        // Validate message
+        if (message.length < 10) {
+            contactStatus.textContent =
+                "Your message should contain at least 10 characters.";
+            return;
+        }
+
+        // Display success message
+        contactStatus.textContent =
+            "Thank you, " + name +
+            "! Your enquiry has been received.";
+
+        // Clear form
+        contactForm.reset();
+
+    });
+
 }
