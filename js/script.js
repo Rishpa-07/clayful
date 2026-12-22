@@ -1,6 +1,6 @@
 
 /* =========================================
-   CLAYFUL WEBSITE - JAVASCRIPT
+   CLAYFUL WEBSITE JAVASCRIPT
 ========================================= */
 
 
@@ -11,6 +11,7 @@
 const slotButtons = document.querySelectorAll(".book-workshop");
 const bookingSection = document.getElementById("booking");
 const workshopSelect = document.getElementById("workshopName");
+const bookingForm = document.getElementById("bookingForm");
 
 slotButtons.forEach(function(button) {
 
@@ -36,9 +37,50 @@ slotButtons.forEach(function(button) {
 });
 
 
+// WORKSHOP BOOKING FORM SUBMISSION
+
+if (bookingForm) {
+
+    bookingForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const workshop = document.getElementById("workshopName").value;
+        const date = document.getElementById("bookingDate").value;
+        const time = document.getElementById("bookingTime").value;
+        const name = document.getElementById("participantName").value.trim();
+        const email = document.getElementById("participantEmail").value.trim();
+        const bookingMessage = document.getElementById("bookingMessage");
+
+        if (!workshop || !date || !time || name.length < 2 || !email) {
+            bookingMessage.textContent = "Please complete all the fields correctly.";
+            return;
+        }
+
+        const selectedDate = new Date(date + "T00:00:00");
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (selectedDate < today) {
+            bookingMessage.textContent = "Please select a future date.";
+            return;
+        }
+
+        bookingMessage.textContent =
+            "Thank you, " + name + "! Your demonstration booking for " +
+            workshop + " on " + date + " (" + time + ") has been recorded.";
+
+        bookingForm.reset();
+
+    });
+
+}
+
+
 /* =========================================
-   2. CLAYFUL SHOP FUNCTIONALITY
+   2. CLAYFUL SHOP
 ========================================= */
+
 
 // PRODUCT DETAILS
 
@@ -101,7 +143,7 @@ const products = [
 ];
 
 
-// GET SHOP HTML ELEMENTS
+// SHOP ELEMENTS
 
 const productGrid = document.getElementById("productGrid");
 const productSearch = document.getElementById("productSearch");
@@ -113,9 +155,6 @@ const noProducts = document.getElementById("noProducts");
 const productCount = document.getElementById("productCount");
 const cartCount = document.getElementById("cartCount");
 const cartMessage = document.getElementById("cartMessage");
-
-
-// SHOPPING CART
 
 let cart = [];
 
@@ -129,31 +168,19 @@ function displayProducts(productList) {
     productGrid.innerHTML = "";
 
     if (productCount) {
-        productCount.textContent =
-            productList.length + " products found";
-    }
-
-    if (productList.length === 0) {
-
-        if (noProducts) {
-            noProducts.hidden = false;
-        }
-
-        return;
+        productCount.textContent = productList.length + " products found";
     }
 
     if (noProducts) {
-        noProducts.hidden = true;
+        noProducts.hidden = productList.length !== 0;
     }
 
     productList.forEach(function(product) {
 
         const productCard = document.createElement("article");
-
         productCard.className = "product-card";
 
         productCard.innerHTML = `
-
             <img src="${product.image}"
                  alt="${product.name}"
                  loading="lazy">
@@ -166,9 +193,7 @@ function displayProducts(productList) {
 
                 <p>Colour: ${product.color}</p>
 
-                <p class="product-price">
-                    ₹${product.price}
-                </p>
+                <p class="product-price">₹${product.price}</p>
 
                 <div class="product-actions">
 
@@ -187,7 +212,6 @@ function displayProducts(productList) {
                 </div>
 
             </div>
-
         `;
 
         productGrid.appendChild(productCard);
@@ -197,27 +221,23 @@ function displayProducts(productList) {
 }
 
 
-// SEARCH AND FILTER PRODUCTS
+// SEARCH AND FILTER
 
 function filterProducts() {
 
-    if (
-        !productSearch ||
-        !minPrice ||
-        !maxPrice ||
-        !colorFilter
-    ) {
+    if (!productSearch || !minPrice || !maxPrice || !colorFilter) {
         return;
     }
 
-    const searchText =
-        productSearch.value.toLowerCase().trim();
+    const searchText = productSearch.value.toLowerCase().trim();
 
-    const minimum =
-        minPrice.value === "" ? 0 : Number(minPrice.value);
+    const minimum = minPrice.value === ""
+        ? 0
+        : Number(minPrice.value);
 
-    const maximum =
-        maxPrice.value === "" ? Infinity : Number(maxPrice.value);
+    const maximum = maxPrice.value === ""
+        ? Infinity
+        : Number(maxPrice.value);
 
     const selectedColor = colorFilter.value;
 
@@ -245,17 +265,13 @@ function filterProducts() {
 }
 
 
-// ATTACH SHOP EVENTS ONLY WHEN SHOP ELEMENTS EXIST
+// SHOP EVENT LISTENERS
 
 if (productGrid) {
-
-    // SEARCH EVENT
 
     if (productSearch) {
         productSearch.addEventListener("input", filterProducts);
     }
-
-    // PRICE FILTER EVENTS
 
     if (minPrice) {
         minPrice.addEventListener("input", filterProducts);
@@ -265,28 +281,25 @@ if (productGrid) {
         maxPrice.addEventListener("input", filterProducts);
     }
 
-    // COLOUR FILTER EVENT
-
     if (colorFilter) {
         colorFilter.addEventListener("change", filterProducts);
     }
-
-    // CLEAR FILTERS
 
     if (resetFilters) {
 
         resetFilters.addEventListener("click", function() {
 
-            if (productSearch) productSearch.value = "";
-            if (minPrice) minPrice.value = "";
-            if (maxPrice) maxPrice.value = "";
-            if (colorFilter) colorFilter.value = "all";
+            productSearch.value = "";
+            minPrice.value = "";
+            maxPrice.value = "";
+            colorFilter.value = "all";
 
             filterProducts();
 
         });
 
     }
+
 
     // ADD TO CART AND BUY NOW
 
@@ -304,8 +317,6 @@ if (productGrid) {
 
         if (!selectedProduct) return;
 
-        // ADD TO CART
-
         if (button.classList.contains("add-cart")) {
 
             cart.push(selectedProduct);
@@ -321,8 +332,6 @@ if (productGrid) {
 
         }
 
-        // BUY NOW
-
         if (button.classList.contains("buy-now")) {
 
             alert(
@@ -335,7 +344,7 @@ if (productGrid) {
 
     });
 
-    // SHOW ALL PRODUCTS WHEN SHOP PAGE LOADS
+    // DISPLAY ALL PRODUCTS INITIALLY
 
     displayProducts(products);
 
@@ -343,7 +352,7 @@ if (productGrid) {
 
 
 /* =========================================
-   3. CLAYFUL CONTACT FORM
+   3. CONTACT FORM VALIDATION
 ========================================= */
 
 const contactForm = document.getElementById("contactForm");
@@ -354,21 +363,14 @@ if (contactForm) {
 
         event.preventDefault();
 
-        // GET FORM VALUES
-
         const nameField = document.getElementById("contactName");
         const emailField = document.getElementById("contactEmail");
         const subjectField = document.getElementById("contactSubject");
         const messageField = document.getElementById("contactMessage");
         const contactStatus = document.getElementById("contactStatus");
 
-        if (
-            !nameField ||
-            !emailField ||
-            !subjectField ||
-            !messageField ||
-            !contactStatus
-        ) {
+        if (!nameField || !emailField || !subjectField ||
+            !messageField || !contactStatus) {
             return;
         }
 
@@ -377,55 +379,32 @@ if (contactForm) {
         const subject = subjectField.value;
         const message = messageField.value.trim();
 
-        // VALIDATE NAME
-
         if (name.length < 3) {
-
             contactStatus.textContent =
                 "Please enter a name with at least 3 characters.";
-
             return;
         }
-
-        // VALIDATE EMAIL
 
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(email)) {
-
-            contactStatus.textContent =
-                "Please enter a valid email address.";
-
+            contactStatus.textContent = "Please enter a valid email address.";
             return;
         }
-
-        // VALIDATE SUBJECT
 
         if (subject === "") {
-
-            contactStatus.textContent =
-                "Please select a subject.";
-
+            contactStatus.textContent = "Please select a subject.";
             return;
         }
-
-        // VALIDATE MESSAGE
 
         if (message.length < 10) {
-
             contactStatus.textContent =
                 "Your message should contain at least 10 characters.";
-
             return;
         }
 
-        // DISPLAY SUCCESS MESSAGE
-
         contactStatus.textContent =
-            "Thank you, " + name +
-            "! Your enquiry has been received.";
-
-        // CLEAR FORM
+            "Thank you, " + name + "! Your enquiry has been received.";
 
         contactForm.reset();
 
@@ -436,7 +415,7 @@ if (contactForm) {
 
 /* =========================================
    4. BEGIN YOUR CREATIVE JOURNEY
-   PROMPT + ALERT + FORM NAVIGATION
+   PROMPT + ALERT
 ========================================= */
 
 const welcomeButton = document.getElementById("welcomeButton");
@@ -445,47 +424,29 @@ if (welcomeButton) {
 
     welcomeButton.addEventListener("click", function() {
 
-        // ASK VISITOR NAME
-
         let visitorName = prompt(
             "Welcome to CLAYFUL! What is your name?"
         );
 
-        // CHECK CANCEL BUTTON
-
-        if (visitorName === null) {
-            return;
-        }
+        if (visitorName === null) return;
 
         visitorName = visitorName.trim();
 
-        // VALIDATE NAME
-
         if (visitorName.length < 2) {
-
             alert("Please enter a valid name.");
-
             return;
         }
-
-        // FIND EXISTING CONTACT FORM
 
         const nameField = document.getElementById("contactName");
 
         if (contactForm && nameField) {
 
-            // FILL NAME AUTOMATICALLY
-
             nameField.value = visitorName;
-
-            // SCROLL TO EXISTING CONTACT FORM
 
             contactForm.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
-
-            // WELCOME MESSAGE
 
             alert(
                 "Welcome, " + visitorName +
@@ -496,7 +457,7 @@ if (welcomeButton) {
 
         } else {
 
-            alert("Our contact form could not be found.");
+            alert("The contact form could not be found.");
 
         }
 
@@ -515,8 +476,6 @@ const resetButton = document.getElementById("resetButton");
 if (resetButton) {
 
     resetButton.addEventListener("click", function() {
-
-        // ASK FOR CONFIRMATION
 
         const confirmReset = confirm(
             "Are you sure you want to clear your enquiry form?"
@@ -552,3 +511,50 @@ if (resetButton) {
     });
 
 }
+
+
+/* =========================================
+   6. BACKGROUND MUSIC
+========================================= */
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+if (music && musicButton) {
+
+    musicButton.addEventListener("click", function() {
+
+        if (music.paused) {
+
+            music.play().catch(function() {
+                alert("The music could not be played. Please check the audio file.");
+            });
+
+        } else {
+
+            music.pause();
+
+        }
+
+    });
+
+    music.addEventListener("play", function() {
+        musicButton.textContent = "Turn Music Off";
+    });
+
+    music.addEventListener("pause", function() {
+        musicButton.textContent = "Turn Music On";
+    });
+
+}
+
+
+/* =========================================
+   7. AUTOMATIC FOOTER YEAR
+========================================= */
+
+const yearElements = document.querySelectorAll(".current-year");
+
+yearElements.forEach(function(element) {
+    element.textContent = new Date().getFullYear();
+});
