@@ -1371,3 +1371,12 @@ nav ul li a:hover {
     }
 
 }
+.contact-section i {
+    color: #B76545;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.contact-section i:hover {
+    color: #35465C;
+}
