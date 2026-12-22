@@ -1481,3 +1481,62 @@ nav ul li a:hover {
     background: #D6A84B;
     color: #352820;
 }
+
+/* CREATIVE JOURNEY SECTION */
+
+.interaction-section {
+    background: #35465C;
+    padding: 75px 8%;
+    text-align: center;
+    color: #F8F2E8;
+}
+
+.interaction-section .eyebrow {
+    color: #D6A84B;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.interaction-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.interaction-section p {
+    color: #E4D9CC;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.interaction-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.interaction-buttons button {
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #D6A84B;
+    border-radius: 3px;
+}
+
+#welcomeButton {
+    background: #B76545;
+    color: white;
+}
+
+#resetButton {
+    background: transparent;
+    color: #F8F2E8;
+}
+
+.interaction-buttons button:hover {
+    background: #D6A84B;
+    color: #352820;
+}

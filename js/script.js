@@ -406,3 +406,77 @@ if (welcomeButton) {
     });
 
 }
+
+// 1. BEGIN YOUR CREATIVE JOURNEY
+
+const welcomeButton = document.getElementById("welcomeButton");
+
+if (welcomeButton) {
+    welcomeButton.addEventListener("click", function () {
+
+        let visitorName = prompt("Welcome to CLAYFUL! What is your name?");
+
+        if (visitorName === null) return;
+
+        visitorName = visitorName.trim();
+
+        if (visitorName.length < 2) {
+            alert("Please enter a valid name.");
+            return;
+        }
+
+        const nameField = document.getElementById("contactName");
+        const contactForm = document.getElementById("contactForm");
+
+        if (nameField && contactForm) {
+            nameField.value = visitorName;
+
+            contactForm.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            alert("Welcome, " + visitorName + "! Let's create something beautiful.");
+            nameField.focus();
+
+        } else {
+            alert("Our contact form could not be found.");
+        }
+    });
+}
+
+
+// 2. RESET ENQUIRY FORM
+
+const resetButton = document.getElementById("resetButton");
+
+if (resetButton) {
+    resetButton.addEventListener("click", function () {
+
+        const confirmReset = confirm(
+            "Are you sure you want to clear your enquiry form?"
+        );
+
+        if (confirmReset) {
+
+            const contactForm = document.getElementById("contactForm");
+
+            if (contactForm) {
+                contactForm.reset();
+
+                const contactStatus = document.getElementById("contactStatus");
+
+                if (contactStatus) {
+                    contactStatus.textContent = "";
+                }
+
+                alert("Your enquiry form has been reset!");
+            } else {
+                alert("Contact form not found.");
+            }
+
+        } else {
+            alert("Your enquiry details have been kept.");
+        }
+    });
+}
