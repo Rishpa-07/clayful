@@ -352,41 +352,35 @@ if (contactForm) {
 
 }
 
-// BEGIN YOUR CREATIVE JOURNEY BUTTON
+
+// BEGIN YOUR CREATIVE JOURNEY
 
 const welcomeButton = document.getElementById("welcomeButton");
 
 if (welcomeButton) {
 
-    welcomeButton.addEventListener("click", function () {
+    welcomeButton.addEventListener("click", function() {
 
         let visitorName = prompt(
             "Welcome to CLAYFUL! What is your name?"
         );
 
-        // If the visitor clicks Cancel
-        if (visitorName === null) {
-            return;
-        }
+        if (visitorName === null) return;
 
         visitorName = visitorName.trim();
 
-        // Validate the name
         if (visitorName.length < 2) {
             alert("Please enter a valid name.");
             return;
         }
 
-        // Find the existing contact form
         const contactForm = document.getElementById("contactForm");
         const nameField = document.getElementById("contactName");
 
         if (contactForm && nameField) {
 
-            // Automatically fill the name
             nameField.value = visitorName;
 
-            // Scroll to the existing enquiry form
             contactForm.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
@@ -399,51 +393,10 @@ if (welcomeButton) {
 
             nameField.focus();
 
-        } else {
-            alert("Please visit our contact section to send an enquiry.");
-        }
-
-    });
-
-}
-
-// 1. BEGIN YOUR CREATIVE JOURNEY
-
-const welcomeButton = document.getElementById("welcomeButton");
-
-if (welcomeButton) {
-    welcomeButton.addEventListener("click", function () {
-
-        let visitorName = prompt("Welcome to CLAYFUL! What is your name?");
-
-        if (visitorName === null) return;
-
-        visitorName = visitorName.trim();
-
-        if (visitorName.length < 2) {
-            alert("Please enter a valid name.");
-            return;
-        }
-
-        const nameField = document.getElementById("contactName");
-        const contactForm = document.getElementById("contactForm");
-
-        if (nameField && contactForm) {
-            nameField.value = visitorName;
-
-            contactForm.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
-            alert("Welcome, " + visitorName + "! Let's create something beautiful.");
-            nameField.focus();
-
-        } else {
-            alert("Our contact form could not be found.");
         }
     });
 }
+
 
 
 // 2. RESET ENQUIRY FORM
