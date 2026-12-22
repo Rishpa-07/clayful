@@ -352,11 +352,7 @@ if (contactForm) {
 
 }
 
-// ==================================
-// CLAYFUL JAVASCRIPT INTERACTIONS
-// ==================================
-
-// 1. PROMPT AND ALERT
+// BEGIN YOUR CREATIVE JOURNEY BUTTON
 
 const welcomeButton = document.getElementById("welcomeButton");
 
@@ -364,69 +360,47 @@ if (welcomeButton) {
 
     welcomeButton.addEventListener("click", function () {
 
-        let visitorName = prompt("Welcome to CLAYFUL! What is your name?");
+        let visitorName = prompt(
+            "Welcome to CLAYFUL! What is your name?"
+        );
 
-        // Check whether the user cancelled
+        // If the visitor clicks Cancel
         if (visitorName === null) {
             return;
         }
 
         visitorName = visitorName.trim();
 
-        // Validate the entered name
-        if (visitorName === "") {
-            alert("Please enter your name to continue!");
-            return;
-        }
-
+        // Validate the name
         if (visitorName.length < 2) {
             alert("Please enter a valid name.");
             return;
         }
 
-        // Personalised welcome message
-        alert(
-            "Hello, " + visitorName +
-            "! Welcome to CLAYFUL. Let's create something beautiful!"
-        );
+        // Find the existing contact form
+        const contactForm = document.getElementById("contactForm");
+        const nameField = document.getElementById("contactName");
 
-    });
+        if (contactForm && nameField) {
 
-}
+            // Automatically fill the name
+            nameField.value = visitorName;
 
+            // Scroll to the existing enquiry form
+            contactForm.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
 
-// 2. CONFIRM BEFORE RESETTING THE FORM
+            alert(
+                "Welcome, " + visitorName +
+                "! Let's create something beautiful together."
+            );
 
-const resetButton = document.getElementById("resetButton");
-
-if (resetButton) {
-
-    resetButton.addEventListener("click", function () {
-
-        const userChoice = confirm(
-            "Are you sure you want to clear your enquiry form?"
-        );
-
-        if (userChoice) {
-
-            const contactForm = document.getElementById("contactForm");
-
-            if (contactForm) {
-                contactForm.reset();
-            }
-
-            const contactStatus = document.getElementById("contactStatus");
-
-            if (contactStatus) {
-                contactStatus.textContent = "";
-            }
-
-            alert("Your enquiry form has been cleared!");
+            nameField.focus();
 
         } else {
-
-            alert("Your enquiry details have been kept.");
-
+            alert("Please visit our contact section to send an enquiry.");
         }
 
     });
