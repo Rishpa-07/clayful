@@ -351,3 +351,84 @@ if (contactForm) {
     });
 
 }
+
+// ==================================
+// CLAYFUL JAVASCRIPT INTERACTIONS
+// ==================================
+
+// 1. PROMPT AND ALERT
+
+const welcomeButton = document.getElementById("welcomeButton");
+
+if (welcomeButton) {
+
+    welcomeButton.addEventListener("click", function () {
+
+        let visitorName = prompt("Welcome to CLAYFUL! What is your name?");
+
+        // Check whether the user cancelled
+        if (visitorName === null) {
+            return;
+        }
+
+        visitorName = visitorName.trim();
+
+        // Validate the entered name
+        if (visitorName === "") {
+            alert("Please enter your name to continue!");
+            return;
+        }
+
+        if (visitorName.length < 2) {
+            alert("Please enter a valid name.");
+            return;
+        }
+
+        // Personalised welcome message
+        alert(
+            "Hello, " + visitorName +
+            "! Welcome to CLAYFUL. Let's create something beautiful!"
+        );
+
+    });
+
+}
+
+
+// 2. CONFIRM BEFORE RESETTING THE FORM
+
+const resetButton = document.getElementById("resetButton");
+
+if (resetButton) {
+
+    resetButton.addEventListener("click", function () {
+
+        const userChoice = confirm(
+            "Are you sure you want to clear your enquiry form?"
+        );
+
+        if (userChoice) {
+
+            const contactForm = document.getElementById("contactForm");
+
+            if (contactForm) {
+                contactForm.reset();
+            }
+
+            const contactStatus = document.getElementById("contactStatus");
+
+            if (contactStatus) {
+                contactStatus.textContent = "";
+            }
+
+            alert("Your enquiry form has been cleared!");
+
+        } else {
+
+            alert("Your enquiry details have been kept.");
+
+        }
+
+    });
+
+}
